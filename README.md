@@ -8,7 +8,7 @@
 > **Projeto autoral de portfólio e estudo. Não é produto Adobe, não executa AEM, não se conecta a banco algum e não simula contas ou transações reais.** Campanhas, conteúdo editorial, testes A/B e Core Web Vitals são **sintéticos**; juros, inflação, câmbio, inadimplência e expectativas de mercado são **dados públicos reais do Banco Central do Brasil**, sempre rotulados com fonte e data de coleta.
 
 <p align="center">
-  <a href="docs/images/dashboards/02-mercado-banco-central.png"><img src="docs/images/dashboards/03-mercado-graficos.png" width="88%" alt="Painel de mercado com séries reais do Banco Central"></a>
+  <a href="docs/images/dashboards/02-mercado-banco-central.png"><img src="docs/images/dashboards/03-mercado-graficos.png" width="100%" alt="Painel de mercado com séries reais do Banco Central"></a>
 </p>
 <p align="center"><sub>Painel <b>Mercado</b>: Selic, dólar, IPCA e inadimplência de pessoas físicas — séries reais do SGS/BCB coletadas em 10/11/2026.</sub></p>
 
@@ -288,30 +288,30 @@ Todas as capturas foram geradas com Playwright a partir da aplicação rodando e
 ### Dashboards
 
 <p align="center">
-  <a href="docs/images/dashboards/01-visao-geral.png"><img src="docs/images/dashboards/01-visao-geral.png" width="48%" alt="Visão geral de campanhas"></a>
-  <a href="docs/images/dashboards/02-mercado-banco-central.png"><img src="docs/images/dashboards/02-mercado-banco-central.png" width="48%" alt="Mercado com dados do Banco Central"></a>
+  <a href="docs/images/dashboards/01-visao-geral.png"><img src="docs/images/dashboards/01-visao-geral.png" width="49%" alt="Visão geral de campanhas"></a>
+  <a href="docs/images/dashboards/02-mercado-banco-central.png"><img src="docs/images/dashboards/02-mercado-banco-central.png" width="49%" alt="Mercado com dados do Banco Central"></a>
 </p>
 <p align="center"><sub><b>Visão geral</b> (sintético): KPIs com variação, funil, Core Web Vitals, anomalias, pacing e A/B · <b>Mercado</b> (real): séries do BCB, Focus e simuladores.</sub></p>
 
 <p align="center">
-  <a href="docs/images/dashboards/04-simulador-investimento.png"><img src="docs/images/dashboards/04-simulador-investimento.png" width="48%" alt="Simulador de investimento"></a>
-  <a href="docs/images/dashboards/05-simulador-credito.png"><img src="docs/images/dashboards/05-simulador-credito.png" width="48%" alt="Simulador de crédito"></a>
+  <a href="docs/images/dashboards/04-simulador-investimento.png"><img src="docs/images/dashboards/04-simulador-investimento.png" width="49%" alt="Simulador de investimento"></a>
+  <a href="docs/images/dashboards/05-simulador-credito.png"><img src="docs/images/dashboards/05-simulador-credito.png" width="49%" alt="Simulador de crédito"></a>
 </p>
 <p align="center"><sub>Simuladores com insumos reais: comparação líquida de CDB, LCI/LCA, Tesouro Selic e poupança · Price/SAC com CET e contexto da Selic.</sub></p>
 
 ### Content Studio
 
 <p align="center">
-  <a href="docs/images/content/01-studio-compliance-bloqueio.png"><img src="docs/images/content/01-studio-compliance-bloqueio.png" width="48%" alt="Compliance bloqueando promessa de retorno e dado pessoal"></a>
-  <a href="docs/images/content/02-studio-versoes-diff-auditoria.png"><img src="docs/images/content/02-studio-versoes-diff-auditoria.png" width="48%" alt="Versões, diff e auditoria"></a>
+  <a href="docs/images/content/01-studio-compliance-bloqueio.png"><img src="docs/images/content/01-studio-compliance-bloqueio.png" width="49%" alt="Compliance bloqueando promessa de retorno e dado pessoal"></a>
+  <a href="docs/images/content/02-studio-versoes-diff-auditoria.png"><img src="docs/images/content/02-studio-versoes-diff-auditoria.png" width="49%" alt="Versões, diff e auditoria"></a>
 </p>
 <p align="center"><sub>Compliance ao digitar: “retorno garantido” e e-mail em conteúdo público bloqueiam o envio · Diff entre versões e trilha de auditoria após o workflow completo.</sub></p>
 
 ### Portal e entrega headless
 
 <p align="center">
-  <a href="docs/images/portal/01-portal-publico.png"><img src="docs/images/portal/01-portal-publico.png" width="48%" alt="Portal público com taxas reais"></a>
-  <a href="docs/images/portal/03-entrega-headless-model-json.png"><img src="docs/images/portal/03-entrega-headless-model-json.png" width="48%" alt="Payload model.json com ETag e 304"></a>
+  <a href="docs/images/portal/01-portal-publico.png"><img src="docs/images/portal/01-portal-publico.png" width="49%" alt="Portal público com taxas reais"></a>
+  <a href="docs/images/portal/03-entrega-headless-model-json.png"><img src="docs/images/portal/03-entrega-headless-model-json.png" width="49%" alt="Payload model.json com ETag e 304"></a>
 </p>
 <p align="center"><sub>Portal: só conteúdo publicado, com Selic/CDI/IPCA resolvidos na entrega · Payload <code>.model.json</code> com <code>ETag</code>, <code>Cache-Control</code> e revalidação 304.</sub></p>
 
