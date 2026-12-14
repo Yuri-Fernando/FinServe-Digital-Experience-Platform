@@ -111,19 +111,47 @@ flowchart LR
 
 ### Camadas
 
-```text
-web/  (index.html + dashkit + páginas)          ← só consome JSON; todo texto escapado
-  ↓ HTTP/JSON
-src/finserve/app.py  create_app(modules)         ← monta apenas os módulos habilitados
-  ├─ registry.py   descoberta · requires/optional · ordem · ciclo
-  ├─ dashkit.py    contrato e validador de specs
-  ├─ audit.py      trilha única (audit_events)
-  ├─ report.py     relatório de referência reproduzível
-  └─ modules/
-       platform/   experience/   analytics/   market/
-            ↓            ↓            ↓           ↓
-                     SQLite (FINSERVE_DB)    ← snapshots reais do BCB no seed
+```mermaid
+flowchart TB
+    web["web/<br/>index.html + dashkit + páginas"]
+    app["src/finserve/app.py<br/>create_app(modules)"]
+    subgraph nucleo["Núcleo"]
+        reg["registry.py"]
+        dk["dashkit.py"]
+        aud["audit.py"]
+        rep["report.py"]
+    end
+    subgraph mods["modules/"]
+        pl["platform"]
+        ex["experience"]
+        an["analytics"]
+        mk["market"]
+    end
+    db[("SQLite<br/>FINSERVE_DB")]
+    web -->|"HTTP/JSON"| app
+    app --> reg
+    app --> dk
+    app --> aud
+    app --> rep
+    app --> pl
+    app --> ex
+    app --> an
+    app --> mk
+    pl --> db
+    ex --> db
+    an --> db
+    mk --> db
 ```
+
+| Componente | Papel |
+|---|---|
+| `web/` | Só consome JSON; todo texto escapado |
+| `app.py` `create_app(modules)` | Monta apenas os módulos habilitados |
+| `registry.py` | Descoberta · requires/optional · ordem · ciclo |
+| `dashkit.py` | Contrato e validador de specs |
+| `audit.py` | Trilha única (`audit_events`) |
+| `report.py` | Relatório de referência reproduzível |
+| SQLite (`FINSERVE_DB`) | Snapshots reais do BCB no seed |
 
 ### Módulos
 
@@ -344,17 +372,26 @@ Não é um produto para operar dinheiro, contas ou crédito reais.
 
 ## 🔭 Visão de Longo Prazo
 
-```text
-v2.0  plataforma modular local · dashkit · dados BCB · compliance · simuladores        (hoje)
-  ↓
-v2.1–v2.4  CI completo + Docker · Pix Open Data e taxas de crédito · A/B editorial · analytics com sazonalidade e poder
-  ↓
-v3.0  OIDC/RBAC real · PostgreSQL · outbox de eventos · OpenTelemetry
-  ↓
-v3.1  módulos de risco (Risco de Crédito) e antifraude (Pix-Fraud-Decisioning-Lab) como módulos externos
-  ↓
-v4.0  validação em AEM SDK: Content Fragments, persisted queries, Dispatcher, Cloud Manager
+```mermaid
+flowchart TB
+    n0["v2.0 plataforma modular (hoje)"]
+    n1["v2.1–v2.4 CI, dados e analytics"]
+    n2["v3.0 OIDC · PostgreSQL · OTel"]
+    n3["v3.1 risco e antifraude"]
+    n4["v4.0 validação em AEM SDK"]
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n3 --> n4
 ```
+
+| Versão | Detalhe |
+|---|---|
+| v2.0 | Plataforma modular local · dashkit · dados BCB · compliance · simuladores (hoje) |
+| v2.1–v2.4 | CI completo + Docker · Pix Open Data e taxas de crédito · A/B editorial · analytics com sazonalidade e poder |
+| v3.0 | OIDC/RBAC real · PostgreSQL · outbox de eventos · OpenTelemetry |
+| v3.1 | Módulos de risco (Risco de Crédito) e antifraude (Pix-Fraud-Decisioning-Lab) como módulos externos |
+| v4.0 | Validação em AEM SDK: Content Fragments, persisted queries, Dispatcher, Cloud Manager |
 
 ## 🗺️ Roadmap
 
