@@ -112,35 +112,11 @@ flowchart LR
 ### Camadas
 
 ```mermaid
-flowchart TB
-    web["web/<br/>index.html + dashkit + páginas"]
-    app["src/finserve/app.py<br/>create_app(modules)"]
-    subgraph nucleo["Núcleo"]
-        reg["registry.py"]
-        dk["dashkit.py"]
-        aud["audit.py"]
-        rep["report.py"]
-    end
-    subgraph mods["modules/"]
-        pl["platform"]
-        ex["experience"]
-        an["analytics"]
-        mk["market"]
-    end
-    db[("SQLite<br/>FINSERVE_DB")]
-    web -->|"HTTP/JSON"| app
-    app --> reg
-    app --> dk
-    app --> aud
-    app --> rep
-    app --> pl
-    app --> ex
-    app --> an
-    app --> mk
-    pl --> db
-    ex --> db
-    an --> db
-    mk --> db
+flowchart LR
+    web["web/<br/>index + dashkit"] -->|"HTTP/JSON"| app["app.py<br/>create_app(modules)"]
+    app --> core["Núcleo<br/>registry · dashkit · audit · report"]
+    app --> mods["modules/<br/>platform · experience<br/>analytics · market"]
+    mods --> db[("SQLite<br/>FINSERVE_DB")]
 ```
 
 | Componente | Papel |
