@@ -199,11 +199,14 @@ Um dashboard é um JSON com **filtros**, **fontes** e **widgets**; o renderizado
 5. Revisor aprova, publicador publica; cada edição gera revisão versionada (diff disponível) e evento de auditoria.
 6. O Portal consome só `/api/experience/delivery`, que resolve tokens com dados reais e devolve `ETag`; uma revalidação com `If-None-Match` retorna 304.
 
-```text
-Autor ─▶ DRAFT ─▶ IN_REVIEW ─▶ APPROVED ─▶ PUBLISHED ─▶ /delivery (ETag · Cache-Control · 304) ─▶ Portal
-            ▲          │                                  └▶ /model/{persona}.model.json (forma do Sling Model Exporter)
-            │   compliance YAML (block → 422)              tokens {{selic_meta}} ◀── market (BCB real)
-            └──────────┘ rejeitar
+```mermaid
+flowchart LR
+    A["Autor"] --> D["DRAFT"] --> IR["IN_REVIEW"] --> AP["APPROVED"] --> PB["PUBLISHED"]
+    IR -->|rejeitar| D
+    IR -.- CR["Compliance YAML<br/>block → 422"]
+    PB --> DL["/delivery<br/>ETag · Cache-Control · 304"] --> PT(["Portal"])
+    PB --> MJ["/model/{persona}.model.json<br/>forma do Sling Model Exporter"]
+    MK["market — BCB real"] -->|"tokens {{selic_meta}}"| PB
 ```
 
 ## 🌐 API
@@ -456,30 +459,27 @@ Dica: ao rodar de pasta sincronizada, aponte o banco para disco local — `FINSE
 ## 📁 Estrutura do repositório
 
 ```text
-.
+FinServe-Digital-Experience-Platform/
 ├── src/finserve/
-│   ├── app.py              application factory (create_app)
-│   ├── registry.py         descoberta e validação de módulos
-│   ├── dashkit.py          contrato e validador de specs de dashboard
-│   ├── report.py           relatório de referência reproduzível
+│   ├── app.py              # application factory (create_app)
+│   ├── registry.py         # descoberta e validação de módulos
+│   ├── dashkit.py          # contrato e validador de specs de dashboard
+│   ├── report.py           # relatório de referência reproduzível
 │   ├── cli.py · db.py · audit.py · config.py
 │   └── modules/
-│       ├── platform/       saúde, módulos, proveniência, auditoria, specs
-│       ├── experience/     workflow, compliance_rules.yaml, entrega headless
-│       ├── analytics/      KPIs, stats.py, seed sintético com gabarito, A/B
-│       └── market/         bcb.py (cliente), store.py (sync/snapshot), calculators.py
-├── web/                    index.html · assets/{app.js, theme.css, dashkit/, pages/}
-├── data/snapshots/         séries reais do BCB (JSON com data de coleta)
-├── reports/                metrics.json e report.md (execução de referência)
-├── tests/                  7 arquivos de teste + conftest.py (114 testes)
-├── docs/
-│   ├── ARCHITECTURE.md · DATA_CARD.md · DATA_DICTIONARY.md · DASHKIT.md · MODULES.md · SECURITY.md · ROADMAP_AEM.md
-│   ├── adr/                7 decisões de arquitetura
-│   └── images/             dashboards/ · content/ · portal/ · platform/ · mobile/
-├── aem-reference/          Java/HTL/Granite/TS de referência (NÃO compilado)
-├── scripts/                e2e_browser.py (Playwright, opcional)
-├── .github/workflows/      ci.yml
-├── ROADMAP.md · CHANGELOG.md · LICENSE · pyproject.toml · Makefile · run.py
+│       ├── platform/       # saúde, módulos, proveniência, auditoria
+│       ├── experience/     # workflow, compliance, entrega headless
+│       ├── analytics/      # KPIs, estatística, seed com gabarito, A/B
+│       └── market/         # cliente BCB, snapshots, calculadoras
+├── web/                    # index.html + assets (app.js, theme, dashkit, pages)
+├── data/snapshots/         # séries reais do BCB com data de coleta
+├── reports/                # metrics.json e report.md
+├── tests/                  # 114 testes em 7 arquivos
+├── docs/                   # arquitetura, data card, segurança, 7 ADRs, imagens
+├── aem-reference/          # Java/HTL/Granite/TS de referência (não compilado)
+├── scripts/                # e2e_browser.py (Playwright, opcional)
+├── .github/workflows/      # ci.yml
+└── pyproject.toml · Makefile · run.py · ROADMAP.md · CHANGELOG.md · LICENSE
 ```
 
 Não versionado (ver [`.gitignore`](.gitignore)): bancos `*.sqlite3`, caches Python, ambientes virtuais, `node_modules`, segredos e qualquer material pessoal, de vaga/entrevista, brainstorm ou conversa com IA.
