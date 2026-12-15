@@ -205,8 +205,8 @@ flowchart LR
     IR -->|rejeitar| D
     IR -.- CR["Compliance YAML<br/>block → 422"]
     PB --> DL["/delivery<br/>ETag · Cache-Control · 304"] --> PT(["Portal"])
-    PB --> MJ["/model/{persona}.model.json<br/>forma do Sling Model Exporter"]
-    MK["market — BCB real"] -->|"tokens {{selic_meta}}"| PB
+    PB --> MJ["/model/persona.model.json<br/>forma do Sling Model Exporter"]
+    MK["market — BCB real"] -->|"tokens selic_meta"| PB
 ```
 
 ## 🌐 API
