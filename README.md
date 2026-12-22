@@ -352,16 +352,8 @@ Não é um produto para operar dinheiro, contas ou crédito reais.
 ## 🔭 Visão de Longo Prazo
 
 ```mermaid
-flowchart TB
-    n0["v2.0 plataforma modular (hoje)"]
-    n1["v2.1–v2.4 CI, dados e analytics"]
-    n2["v3.0 OIDC · PostgreSQL · OTel"]
-    n3["v3.1 risco e antifraude"]
-    n4["v4.0 validação em AEM SDK"]
-    n0 --> n1
-    n1 --> n2
-    n2 --> n3
-    n3 --> n4
+flowchart LR
+    n0["v2.0 plataforma modular (hoje)"] --> n1["v2.1–v2.4 CI, dados e analytics"] --> n2["v3.0 OIDC · PostgreSQL · OTel"] --> n3["v3.1 risco e antifraude"] --> n4["v4.0 validação em AEM SDK"]
 ```
 
 | Versão | Detalhe |
