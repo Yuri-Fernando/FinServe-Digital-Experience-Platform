@@ -84,29 +84,22 @@ Experiência digital financeira · governança editorial e compliance determiní
 ### Sistema
 
 ```mermaid
-flowchart LR
-  subgraph Cliente[Navegador — JS sem bundler]
-    SH[app.js<br/>shell + roteador] --> DK[dashkit<br/>renderiza specs]
-    PG[studio.js · portal.js]
-  end
-  subgraph API[FastAPI — create_app]
-    REG[registry]
-    PLT[platform<br/>saúde · proveniência · auditoria · specs]
-    EXP[experience<br/>workflow · compliance · delivery]
-    ANA[analytics<br/>KPIs · anomalias · pacing · A/B]
-    MKT[market<br/>BCB · simuladores]
-  end
-  DB[(SQLite)]
-  BCB[(API do Banco Central<br/>SGS e Focus)]
-  SNAP[[data/snapshots/*.json]]
-  DK -->|/api/platform/dashboards/id| PLT
-  DK --> ANA & MKT
-  PG --> EXP
-  EXP -. tokens opcionais .-> MKT
-  REG --> PLT & EXP & ANA & MKT
-  PLT & EXP & ANA & MKT --> DB
-  MKT -->|market-sync| BCB
-  SNAP -->|seed offline| MKT
+flowchart TB
+    subgraph Cliente["Navegador — JS sem bundler"]
+        direction LR
+        SH["app.js<br/>shell + roteador"] --> DK["dashkit<br/>renderiza specs"]
+        SH ~~~ PG["studio.js · portal.js"]
+    end
+    subgraph API["FastAPI — create_app + registry"]
+        direction LR
+        PLT["platform<br/>saúde · proveniência<br/>auditoria · specs"] ~~~ EXP["experience<br/>workflow · compliance<br/>delivery"] ~~~ ANA["analytics<br/>KPIs · anomalias<br/>pacing · A/B"] ~~~ MKT["market<br/>BCB · simuladores"]
+    end
+    subgraph Dados["Dados"]
+        direction LR
+        DB[("SQLite")] ~~~ BCB[("API do Banco Central<br/>SGS e Focus")] ~~~ SNAP[["data/snapshots/*.json"]]
+    end
+    Cliente -->|"dashkit → platform, analytics, market<br/>studio/portal → experience"| API
+    API -->|"todos → SQLite<br/>market ↔ BCB (market-sync) e snapshots (seed offline)"| Dados
 ```
 
 ### Camadas
@@ -176,13 +169,20 @@ Um dashboard é um JSON com **filtros**, **fontes** e **widgets**; o renderizado
 6. O Portal consome só `/api/experience/delivery`, que resolve tokens com dados reais e devolve `ETag`; uma revalidação com `If-None-Match` retorna 304.
 
 ```mermaid
-flowchart LR
-    A["Autor"] --> D["DRAFT"] --> IR["IN_REVIEW"] --> AP["APPROVED"] --> PB["PUBLISHED"]
-    IR -->|rejeitar| D
-    IR -.- CR["Compliance YAML<br/>block → 422"]
-    PB --> DL["/delivery<br/>ETag · Cache-Control · 304"] --> PT(["Portal"])
-    PB --> MJ["/model/persona.model.json<br/>forma do Sling Model Exporter"]
-    MK["market — BCB real"] -->|"tokens selic_meta"| PB
+flowchart TB
+    subgraph R1["Edição e aprovação"]
+        direction LR
+        A["Autor"] --> D["DRAFT"] --> IR["IN_REVIEW"] --> AP["APPROVED"]
+        IR -->|"rejeitar"| RJ(["volta a DRAFT"])
+        IR -.- CR["Compliance YAML<br/>block → 422"]
+    end
+    subgraph R2["Publicação e entrega"]
+        direction LR
+        MK["market<br/>BCB real"] -->|"tokens selic_meta"| PB["PUBLISHED"]
+        PB --> DL["/delivery<br/>ETag · Cache-Control · 304"] --> PT(["Portal"])
+        PB --> MJ["/model/persona.model.json<br/>forma do Sling Model Exporter"]
+    end
+    R1 --> R2
 ```
 
 ## 🌐 API
